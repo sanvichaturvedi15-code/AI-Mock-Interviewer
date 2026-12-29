@@ -1,3 +1,4 @@
+
 import random
 import ollama
 import json
@@ -411,10 +412,12 @@ Return ONLY valid JSON in this format:
 
         print("AI Evaluation Error:", repr(e))
 
+        score, basic_feedback = evaluate_answer(answer, question)
+
         return {
-            "score": 0,
-            "feedback": "AI evaluation could not be completed. Please try again.",
-            "missing_points": "The AI service did not return a valid evaluation.",
+            "score": score,
+            "feedback": "Basic offline evaluation: " + basic_feedback,
+            "missing_points": "Detailed AI evaluation is unavailable because the AI service could not be reached. This basic check cannot identify all missing technical concepts.",
             "improved_answer": answer.strip()
         }
 
